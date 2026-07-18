@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Event</title>
+    <link rel="stylesheet" href="form-event-styles.css"
+  </head>
+  <body>
+    <div class="contents">
+      <h2 align="center">Isi data diri</h2>
+
+      <div class="formContent">
+        <form id="formDataDiri">
+          <div class="form-element">
+            <label for="inputNama">Nama:</label><br />
+            <input
+              type="text"
+              id="inputNama"
+              name="nama"
+              placeholder="Nama Anda"
+              required
+            />
+          </div>
+          <div class="form-element">
+            <label for="inputDomisili">Domisili:</label>
+            <input
+              type="text"
+              id="inputDomisili"
+              name="domisili"
+              placeholder="Domisili"
+              required
+            />
+          </div>
+          <div class="form-element">
+            <input type="submit" value="Submit Data" />
+          </div>
+          <h3 id="messageAfterSubmit"></h3>
+        </form>
+      </div>
+    </div>
+    <script src="form-event.js"></script>
+  </body>
+</html>
