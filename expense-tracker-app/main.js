@@ -75,6 +75,9 @@ document.addEventListener("DOMContentLoaded", function () {
         transactionData.date = transactionFormDateInput;
         transactionData.type = transactionFormTypeSelect;
       }
+
+      submitButton.removeAttribute("data-id");
+      submitButton.innerText = "Simpan";
     } else {
       transactions.push({
         id: generateId(),
@@ -85,7 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    clearForm();
+    transactionForm.reset();
     saveData();
   });
 
@@ -300,15 +303,4 @@ function formatCurrency(amount) {
     currency: "IDR",
     minimumFractionDigits: 0,
   }).format(amount);
-}
-
-function clearForm() {
-  document.getElementById("transactionFormTitleInput").value = "";
-  document.getElementById("transactionFormAmountInput").value = 0;
-  document.getElementById("transactionFormDateInput").value = "";
-  const submitButton = document.querySelector(
-    '[data-testid="transactionFormSubmitButton"]',
-  );
-  submitButton.removeAttribute("data-id");
-  submitButton.innerText = "Simpan";
 }
