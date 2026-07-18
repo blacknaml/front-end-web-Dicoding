@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '[data-testid="transactionFormSubmitButton"]',
     );
     if (submitButton.getAttribute("data-id") != null) {
-      console.log(submitButton.getAttribute("data-id"));
+      //console.log(submitButton.getAttribute("data-id"));
       const transactionData = transactions.find(
         (transaction) =>
           transaction.id === Number(submitButton.getAttribute("data-id")),
@@ -115,14 +115,13 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function renderExpenseIncome(transactions) {
+  console.log("render");
   const incomeList = document.getElementById("incomeList");
   const expenseList = document.getElementById("expenseList");
   incomeList.innerHTML = "";
   expenseList.innerHTML = "";
   if (transactions.length > 0) {
     for (const transaction of transactions) {
-      console.log(transaction);
-
       const transactionItemTitle = document.createElement("h3");
       transactionItemTitle.setAttribute("data-testid", "transactionItemTitle");
       transactionItemTitle.innerText = transaction.title;
@@ -145,9 +144,24 @@ function renderExpenseIncome(transactions) {
         "transactionItemEditTypeButton",
       );
       transactionItemEditTypeButton.classList.add(
-        "tracker-transaction-list__edit",
+        "tracker-transaction-list__edittype",
       );
       transactionItemEditTypeButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        const transactionData = findTransaction(transaction.id);
+        if (transactionData == null) return;
+        transaction.type = transaction.type == "income" ? "expense" : "income";
+        saveData();
+      });
+      transactionItemEditTypeButton.innerText = "Ubah TIpe";
+
+      const transactionItemEditButton = document.createElement("button");
+      transactionItemEditButton.setAttribute(
+        "data-testid",
+        "transactionItemEditButton",
+      );
+      transactionItemEditButton.classList.add("tracker-transaction-list__edit");
+      transactionItemEditButton.addEventListener("click", function (event) {
         event.preventDefault();
         const transactionData = findTransaction(transaction.id);
         if (transactionData == null) return;
@@ -166,7 +180,7 @@ function renderExpenseIncome(transactions) {
         submitButton.setAttribute("data-id", transaction.id);
         submitButton.innerText = "Edit";
       });
-      transactionItemEditTypeButton.innerText = "Ubah Tipe";
+      transactionItemEditButton.innerText = "Edit";
 
       const transactionItemDeleteButton = document.createElement("button");
       transactionItemDeleteButton.setAttribute(
@@ -182,7 +196,11 @@ function renderExpenseIncome(transactions) {
       transactionItemDeleteButton.innerText = "Hapus";
 
       const div = document.createElement("div");
-      div.append(transactionItemEditTypeButton, transactionItemDeleteButton);
+      div.append(
+        transactionItemEditButton,
+        transactionItemEditTypeButton,
+        transactionItemDeleteButton,
+      );
 
       const transactionItemType = document.createElement("p");
       transactionItemType.setAttribute("data-testid", "transactionItemType");
@@ -277,6 +295,7 @@ function refreshPanel() {
     return transaction.type === "expense" ? total + transaction.amount : total;
   }, 0);
   const balance = totalIncome - totalExpense;
+
   document.getElementById("balance-info").innerText = formatCurrency(balance);
   document.getElementById("income-info").innerText =
     formatCurrency(totalIncome);
@@ -292,7 +311,7 @@ function saveData() {
   if (checkForStorage()) {
     const parsed = JSON.stringify(transactions);
     localStorage.setItem(STORAGE_KEY, parsed);
-    document.dispatchEvent(new Event(SAVED_EVENT));
+    //document.dispatchEvent(new Event(SAVED_EVENT));
     document.dispatchEvent(new Event(RENDER_EVENT));
   }
 }
